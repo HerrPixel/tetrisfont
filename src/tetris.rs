@@ -52,7 +52,29 @@ impl Block {
     }
 }
 
-pub fn get_drop_order(
+pub fn get_drop_order_sequential(
+    dropped_blocks: Vec<DroppedBlock>,
+    starting_blocks: Vec<usize>,
+) -> Vec<(Block, Rotation, usize)> {
+    let mut drop_order = Vec::new();
+
+    let mut active_blocks = starting_blocks.clone();
+
+    while !active_blocks.is_empty() {
+        let block_index = active_blocks.swap_remove(0);
+        let block = &dropped_blocks[block_index];
+
+        drop_order.push((block.block, block.rotation, block.coordinate));
+
+        if let Some(successor) = block.successor {
+            active_blocks.push(successor);
+        }
+    }
+
+    drop_order
+}
+
+pub fn get_drop_order_random(
     dropped_blocks: Vec<DroppedBlock>,
     starting_blocks: Vec<usize>,
     seed: u64,
@@ -76,19 +98,4 @@ pub fn get_drop_order(
     }
 
     drop_order
-}
-
-pub fn show_drop_order(drop_order: Vec<(Block, Rotation, usize)>) -> String {
-    let mut s = String::new();
-
-    for (block, rotation, coordinate) in drop_order {
-        s.push_str(&format!(
-            "{} {} {}\n",
-            block.name(),
-            rotation.name(),
-            coordinate
-        ));
-    }
-
-    s
 }
