@@ -7,7 +7,7 @@ pub fn text_to_tetris(text: &str) -> (Vec<DroppedBlock>, Vec<usize>) {
     let mut starting_blocks = Vec::new();
     let mut next_index = 0;
 
-    for (i, char) in text.chars().enumerate() {
+    for (i, char) in text.to_lowercase().chars().enumerate() {
         let char_blocks = char_to_tetris(char, 9 * i, next_index);
         if !char_blocks.is_empty() {
             starting_blocks.push(next_index);
@@ -86,7 +86,7 @@ pub fn a(shift: usize, next_index: usize) -> Vec<DroppedBlock> {
         DroppedBlock {
             block: Block::S,
             rotation: Rotation::None,
-            coordinate: shift + 1,
+            coordinate: shift,
             successor: Some(next_index + 6),
         },
         DroppedBlock {
@@ -522,7 +522,7 @@ pub fn h(shift: usize, next_index: usize) -> Vec<DroppedBlock> {
         },
         DroppedBlock {
             block: Block::J,
-            rotation: Rotation::Left,
+            rotation: Rotation::Right,
             coordinate: shift + 1,
             successor: Some(next_index + 9),
         },
@@ -935,13 +935,13 @@ pub fn o(shift: usize, next_index: usize) -> Vec<DroppedBlock> {
         },
         DroppedBlock {
             block: Block::Z,
-            rotation: Rotation::Half,
+            rotation: Rotation::None,
             coordinate: shift + 4,
             successor: Some(next_index + 4),
         },
         DroppedBlock {
             block: Block::Z,
-            rotation: Rotation::Left,
+            rotation: Rotation::None,
             coordinate: shift + 1,
             successor: Some(next_index + 5),
         },
@@ -1195,7 +1195,7 @@ pub fn s(shift: usize, next_index: usize) -> Vec<DroppedBlock> {
         },
         DroppedBlock {
             block: Block::Z,
-            rotation: Rotation::Left,
+            rotation: Rotation::None,
             coordinate: shift + 1,
             successor: Some(next_index + 9),
         },
@@ -1412,13 +1412,13 @@ pub fn w(shift: usize, next_index: usize) -> Vec<DroppedBlock> {
             successor: Some(next_index + 6),
         },
         DroppedBlock {
-            block: Block::J,
+            block: Block::I,
             rotation: Rotation::None,
-            coordinate: shift + 2,
+            coordinate: shift + 3,
             successor: Some(next_index + 7),
         },
         DroppedBlock {
-            block: Block::L,
+            block: Block::I,
             rotation: Rotation::None,
             coordinate: shift + 4,
             successor: Some(next_index + 8),
