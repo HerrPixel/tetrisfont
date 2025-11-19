@@ -4,7 +4,7 @@ type World = Vec<Vec<bool>>;
 const WORLD_HEIGHT: usize = 8;
 
 pub fn tetris_to_image(instructions: Vec<(Block, Rotation, usize)>, size_hint: usize) {
-    let mut world = vec![vec![false; 8]; 9 * size_hint];
+    let mut world = vec![vec![false; 8]; size_hint];
 
     for (b, r, c) in instructions {
         drop_piece(b, r, c, &mut world);

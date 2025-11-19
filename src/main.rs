@@ -59,7 +59,11 @@ pub fn text2tetris(s: String, sequential: bool) {
 
 pub fn tetris2image(s: String) {
     let instructions = drop_order_from_string(s).expect("");
-    let size_heuristic = instructions.len() / 8 + 1;
+    let size_heuristic = instructions
+        .iter()
+        .map(|(_, _, i)| i + 4)
+        .max()
+        .unwrap_or(0);
     tetris_to_image(instructions, size_heuristic); // Heuristic, panics if wrong lol
 }
 
